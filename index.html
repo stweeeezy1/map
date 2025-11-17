@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <style>
+        #map { height: 90vh; width: 100%; }
+        .home-btn {
+            padding: 6px 10px;
+            background: white;
+            border: 1px solid #888;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div id="map"></div>
+<button id="goHome">GO TO HOME</button>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+    const home = { lat: 59.454213, lng: 24.869589 };
+    const map = L.map('map').setView([home.lat, home.lng], 15);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+    }).addTo(map);
+
+    const homeMarker = L.marker([home.lat, home.lng])
+        .addTo(map)
+        .bindPopup("My Home");
+
+    const polygon = L.polygon([
+        [home.lat + 0.001, home.lng + 0.001],
+        [home.lat + 0.001, home.lng - 0.001],
+        [home.lat - 0.001, home.lng - 0.001],
+        [home.lat - 0.001, home.lng + 0.001]
+    ], { color: "red" }).addTo(map);
+
+    document.getElementById("goHome").onclick = () => {
+        map.setView([home.lat, home.lng], 17);
+        homeMarker.openPopup();
+    };
+</script>
+</body>
+</html>
